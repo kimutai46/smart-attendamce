@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}View Staff Attendance{% endblock %}
+
+{% block sidebar %}
+<ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link" href="/hod/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link" href="/hod/mark-attendance?type=teaching"><i class="bi bi-check-circle"></i> Mark Staff Attendance</a></li>
+    <li class="nav-item"><a class="nav-link active" href="/hod/view-attendance?type=teaching"><i class="bi bi-eye"></i> View Attendance</a></li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<h1 class="h2"><i class="bi bi-eye"></i> View Staff Attendance</h1>
+<div class="mb-3">
+    <a href="?type=teaching" class="btn btn-{{ 'primary' if request.args.get('type','teaching')=='teaching' else 'outline-primary' }} me-2">Teaching</a>
+    <a href="?type=non-teaching" class="btn btn-{{ 'warning' if request.args.get('type','teaching')=='non-teaching' else 'outline-warning' }}">Non-Teaching</a>
+</div>
+<form method="GET" class="row g-3 mb-3">
+    <input type="hidden" name="type" value="{{ request.args.get('type','teaching') }}">
+    <div class="col-md-4"><input type="date" name="date_from" class="form-control"></div>
+    <div class="col-md-4"><input type="date" name="date_to" class="form-control"></div>
+    <div class="col-md-4"><button type="submit" class="btn btn-primary w-100">Filter</button></div>
+</form>
+{% if records %}
+<table class="table"><thead><tr><th>Name</th><th>Date</th><th>Status</th></tr></thead><tbody>{% for r in records %}<tr><td>{{ r.staff.full_name }}</td><td>{{ r.date }}</td><td>{{ r.status }}</td></tr>{% endfor %}</tbody></table>
+{% endif %}
+{% endblock %}

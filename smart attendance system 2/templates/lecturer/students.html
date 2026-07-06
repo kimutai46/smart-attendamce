@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}My Students{% endblock %}
+
+{% block sidebar %}
+<div class="text-center py-3">
+    <h6 class="text-white-50">DEPARTMENT</h6>
+    <p class="text-white fw-bold">{{ session.get('institution_name', '') }}</p>
+</div>
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="/lecturer/dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/lecturer/take-attendance">
+            <i class="bi bi-check-circle"></i> Take Attendance
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" href="/lecturer/students">
+            <i class="bi bi-mortarboard"></i> My Students
+        </a>
+    </li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="bi bi-mortarboard"></i> My Students</h1>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+        <i class="bi bi-person-plus"></i> Add New Student
+    </button>
+</div>
+
+<!-- Students Table -->
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span class="fw-bold"><i class="bi bi-list"></i> Student List</span>
+        <span class="badge bg-primary">{{ students|length }} Students</span>
+    </div>
+    <div class="card-body">
+        {% if students %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Reg No</th>
+                        <th>Full Name</th>
+                        <th>Class</th>
+                        <th>Parent Name</th>
+                        <th>Parent Email</th>
+                        <th>Parent Phone</th>
+                        <th>Enrolled</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><span class="badge bg-secondary">{{ s.reg_no }}</span></td>
+                        <td><strong>{{ s.full_name }}</strong></td>
+                        <td>{{ s.class_.class_name if s.class_ else 'N/A' }}</td>
+                        <td>{{ s.parent_name or 'N/A' }}</td>
+                        <td>{{ s.parent_email or 'N/A' }}</td>
+                        <td>{{ s.parent_phone or 'N/A' }}</td>
+                        <td><small>{{ s.enrollment_date.strftime('%Y-%m-%d') if s.enrollment_date else 'N/A' }}</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-people display-1 text-muted"></i>
+            <h3 class="mt-3">No Students Yet</h3>
+            <p class="text-muted">Click the "Add New Student" button to add your first student.</p>
+            <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                <i class="bi bi-person-plus"></i> Add New Student
+            </button>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content rounded-4">
+            <div class="modal-header bg-primary text-white rounded-top-4">
+                <h5 class="modal-title" id="addStudentModalLabel">
+                    <i class="bi bi-person-plus"></i> Add New Student
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/lecturer/add-student" method="POST">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-person-badge"></i> Registration Number *
+                            </label>
+                            <input type="text" name="reg_no" class="form-control form-control-lg" 
+                                   placeholder="e.g., STU001" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-person"></i> Full Name *
+                            </label>
+                            <input type="text" name="full_name" class="form-control form-control-lg" 
+                                   placeholder="e.g., John Doe" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-book"></i> Class *
+                            </label>
+                            <select name="class_id" class="form-select form-select-lg" required>
+                                <option value="">-- Select Class --</option>
+                                {% for c in classes %}
+                                <option value="{{ c.id }}">{{ c.class_name }} ({{ c.year }})</option>
+                                {% endfor %}
+                            </select>
+                            {% if not classes %}
+                            <small class="text-danger">No classes available. Contact admin to create classes.</small>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-people"></i> Parent/Guardian Name
+                            </label>
+                            <input type="text" name="parent_name" class="form-control form-control-lg" 
+                                   placeholder="Parent full name">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-envelope"></i> Parent Email
+                            </label>
+                            <input type="email" name="parent_email" class="form-control form-control-lg" 
+                                   placeholder="parent@email.com">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-phone"></i> Parent Phone
+                            </label>
+                            <input type="text" name="parent_phone" class="form-control form-control-lg" 
+                                   placeholder="+254...">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus"></i> Add Student
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// If there's a flash message about success, close the modal
+document.addEventListener('DOMContentLoaded', function() {
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% if category == 'success' %}
+                    // Close modal if it was open
+                    var modal = bootstrap.Modal.getInstance(document.getElementById('addStudentModal'));
+                    if (modal) modal.hide();
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    // If no classes, show warning
+    {% if not classes %}
+        var addBtn = document.querySelector('[data-bs-target="#addStudentModal"]');
+        if (addBtn) {
+            addBtn.classList.add('disabled');
+            addBtn.setAttribute('title', 'No classes available. Contact admin.');
+        }
+    {% endif %}
+});
+</script>
+{% endblock %}

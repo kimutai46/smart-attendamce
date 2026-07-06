@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block sidebar %}
+<ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link" href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/departments"><i class="bi bi-building"></i> Departments</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/staff/teaching"><i class="bi bi-people-fill"></i> Teaching Staff</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/staff/non-teaching"><i class="bi bi-tools"></i> Non-Teaching Staff</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/classes"><i class="bi bi-book"></i> Classes & Courses</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/students"><i class="bi bi-mortarboard"></i> Students</a></li>
+    <li class="nav-item"><a class="nav-link active" href="/admin/settings"><i class="bi bi-gear"></i> Settings</a></li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<h1 class="h2"><i class="bi bi-gear"></i> Institution Settings</h1>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">📧 Institution Email</label>
+                    <input type="email" name="email" class="form-control form-control-lg" value="{{ institution.email }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">📱 Phone Number</label>
+                    <input type="text" name="phone" class="form-control form-control-lg" value="{{ institution.phone }}">
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-bold">📍 Address</label>
+                    <textarea name="address" class="form-control" rows="2">{{ institution.address }}</textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-bold">🗺️ Google Maps Embed Code</label>
+                    <textarea name="map_location" class="form-control" rows="4" placeholder="Paste Google Maps iframe embed code here">{{ institution.map_location }}</textarea>
+                    <small class="text-muted">Go to Google Maps → Share → Embed a map → Copy the iframe code</small>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg mt-3">💾 Save Settings</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

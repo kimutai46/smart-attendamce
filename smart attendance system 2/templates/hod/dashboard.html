@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}HOD Dashboard{% endblock %}
+
+{% block sidebar %}
+<div class="text-center py-3">
+    <h6 class="text-white-50">DEPARTMENT</h6>
+    <p class="text-white fw-bold">{{ session.get('institution_name', '') }}</p>
+</div>
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link active" href="/hod/dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/hod/mark-attendance?type=teaching">
+            <i class="bi bi-check-circle"></i> Mark Teaching Staff
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/hod/mark-attendance?type=non-teaching">
+            <i class="bi bi-check-circle"></i> Mark Non-Teaching Staff
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/hod/view-attendance?type=teaching">
+            <i class="bi bi-eye"></i> View Teaching Attendance
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/hod/view-attendance?type=non-teaching">
+            <i class="bi bi-eye"></i> View Non-Teaching Attendance
+        </a>
+    </li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="bi bi-speedometer2"></i> HOD Dashboard</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <span class="badge bg-info fs-6">{{ current_user.department.name if current_user.department else 'No Department' }}</span>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-people-fill display-3 mb-3"></i>
+                <h2 class="fw-bold">{{ stats.teaching }}</h2>
+                <p class="mb-0 fs-5">Teaching Staff</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-center pb-3">
+                <a href="/hod/mark-attendance?type=teaching" class="btn btn-light btn-sm">Mark Attendance</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-tools display-3 mb-3"></i>
+                <h2 class="fw-bold">{{ stats.non_teaching }}</h2>
+                <p class="mb-0 fs-5">Non-Teaching Staff</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 text-center pb-3">
+                <a href="/hod/mark-attendance?type=non-teaching" class="btn btn-light btn-sm">Mark Attendance</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center py-4">
+                <i class="bi bi-mortarboard-fill display-3 mb-3"></i>
+                <h2 class="fw-bold">{{ stats.students }}</h2>
+                <p class="mb-0 fs-5">Students</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white fw-bold">
+                <i class="bi bi-lightning-charge"></i> Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/hod/mark-attendance?type=teaching" class="btn btn-outline-primary">
+                        <i class="bi bi-check-circle"></i> Mark Teaching Staff Attendance
+                    </a>
+                    <a href="/hod/mark-attendance?type=non-teaching" class="btn btn-outline-warning">
+                        <i class="bi bi-check-circle"></i> Mark Non-Teaching Staff Attendance
+                    </a>
+                    <a href="/hod/view-attendance?type=teaching" class="btn btn-outline-info">
+                        <i class="bi bi-eye"></i> View Attendance Records
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block sidebar %}
+<ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link active" href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/departments"><i class="bi bi-building"></i> Departments</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/staff/teaching"><i class="bi bi-people-fill"></i> Teaching Staff</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/staff/non-teaching"><i class="bi bi-tools"></i> Non-Teaching Staff</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/classes"><i class="bi bi-book"></i> Classes & Courses</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/students"><i class="bi bi-mortarboard"></i> Students</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/reports"><i class="bi bi-file-earmark-bar-graph"></i> Reports</a></li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="bi bi-speedometer2"></i> Admin Dashboard</h1>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4 col-lg-2">
+        <div class="card bg-primary text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center">
+                <i class="bi bi-building display-5"></i>
+                <h3 class="fw-bold mt-2">{{ stats.departments }}</h3>
+                <p class="mb-0">Departments</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card bg-success text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill display-5"></i>
+                <h3 class="fw-bold mt-2">{{ stats.teaching }}</h3>
+                <p class="mb-0">Teaching Staff</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card bg-warning text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center">
+                <i class="bi bi-tools display-5"></i>
+                <h3 class="fw-bold mt-2">{{ stats.non_teaching }}</h3>
+                <p class="mb-0">Non-Teaching</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card bg-info text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center">
+                <i class="bi bi-mortarboard-fill display-5"></i>
+                <h3 class="fw-bold mt-2">{{ stats.students }}</h3>
+                <p class="mb-0">Students</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card bg-secondary text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center">
+                <i class="bi bi-book display-5"></i>
+                <h3 class="fw-bold mt-2">{{ stats.classes }}</h3>
+                <p class="mb-0">Classes</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white fw-bold"><i class="bi bi-lightning-charge"></i> Quick Actions</div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/admin/departments" class="btn btn-outline-primary"><i class="bi bi-plus-circle"></i> Add Department</a>
+                    <a href="/admin/staff/teaching" class="btn btn-outline-success"><i class="bi bi-person-plus"></i> Add Teaching Staff</a>
+                    <a href="/admin/staff/non-teaching" class="btn btn-outline-warning"><i class="bi bi-person-plus"></i> Add Non-Teaching Staff</a>
+                    <a href="/admin/reports" class="btn btn-outline-info"><i class="bi bi-file-earmark-bar-graph"></i> Generate Reports</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

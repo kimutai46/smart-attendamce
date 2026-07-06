@@ -1,0 +1,30 @@
+D:\smart attendance system\
+├── app.py
+├── database.py
+├── requirements.txt
+├── static\
+│   ├── css\
+│   │   └── style.css
+│   └── js\
+│       └── main.js
+└── templates\
+    ├── base.html
+    ├── landing.html
+    ├── login.html
+    ├── register.html
+    ├── admin\
+    │   ├── dashboard.html
+    │   ├── departments.html
+    │   ├── teaching_staff.html
+    │   ├── non_teaching_staff.html
+    │   ├── classes.html
+    │   ├── students.html
+    │   └── reports.html
+    ├── hod\
+    │   ├── dashboard.html
+    │   ├── mark_attendance.html
+    │   └── view_attendance.html
+    └── lecturer\
+        ├── dashboard.html
+        ├── take_attendance.html
+        └── students.html

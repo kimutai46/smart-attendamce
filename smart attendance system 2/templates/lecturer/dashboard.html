@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Lecturer Dashboard{% endblock %}
+
+{% block sidebar %}
+<div class="text-center py-3">
+    <h6 class="text-white-50">DEPARTMENT</h6>
+    <p class="text-white fw-bold">{{ session.get('institution_name', '') }}</p>
+</div>
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link active" href="/lecturer/dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/lecturer/take-attendance">
+            <i class="bi bi-check-circle"></i> Take Attendance
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="/lecturer/students">
+            <i class="bi bi-mortarboard"></i> My Students
+        </a>
+    </li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="bi bi-speedometer2"></i> Lecturer Dashboard</h1>
+    <span class="badge bg-success fs-6">{{ current_user.department.name if current_user.department else 'No Department' }}</span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card bg-success text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-mortarboard-fill display-3 mb-3"></i>
+                <h2 class="fw-bold">{{ stats.students }}</h2>
+                <p class="mb-3 fs-5">Students in Department</p>
+                <a href="/lecturer/students" class="btn btn-light">View Students</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card bg-info text-white shadow-sm border-0 rounded-4">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-book-fill display-3 mb-3"></i>
+                <h2 class="fw-bold">{{ stats.courses }}</h2>
+                <p class="mb-3 fs-5">Courses</p>
+                <a href="/lecturer/take-attendance" class="btn btn-light">Take Attendance</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white fw-bold">
+                <i class="bi bi-lightning-charge"></i> Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/lecturer/take-attendance" class="btn btn-outline-success btn-lg">
+                        <i class="bi bi-check-circle"></i> Take Student Attendance
+                    </a>
+                    <a href="/lecturer/students" class="btn btn-outline-info btn-lg">
+                        <i class="bi bi-mortarboard"></i> View My Students
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

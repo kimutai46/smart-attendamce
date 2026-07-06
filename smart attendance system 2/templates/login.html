@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block auth_content %}
+<div class="container">
+    <div class="row justify-content-center min-vh-100 align-items-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-building display-1 text-primary"></i>
+                        <h3 class="fw-bold mt-3">Smart Attendance</h3>
+                        <p class="text-muted">Sign in to your account</p>
+                    </div>
+                    
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                                    {{ message | safe }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-building"></i> Institution Code
+                            </label>
+                            <input type="text" name="institution_code" class="form-control form-control-lg" 
+                                   placeholder="Enter institution code (e.g., SCHOOL2024)" required
+                                   value="{{ request.form.get('institution_code', '') }}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-person"></i> Username
+                            </label>
+                            <input type="text" name="username" class="form-control form-control-lg" 
+                                   placeholder="Enter your username" required
+                                   value="{{ request.form.get('username', '') }}">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-lock"></i> Password
+                            </label>
+                            <input type="password" name="password" class="form-control form-control-lg" 
+                                   placeholder="Enter your password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold mb-3">
+                            <i class="bi bi-box-arrow-in-right"></i> Sign In
+                        </button>
+                        
+                        <div class="text-center">
+                            <p class="mb-2">Don't have an account?</p>
+                            <a href="/register" class="btn btn-outline-primary">
+                                <i class="bi bi-building-add"></i> Register New Institution
+                            </a>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <strong>Admin:</strong> Register first to create your institution<br>
+                                <strong>HOD/Lecturer:</strong> Contact your admin for credentials
+                            </small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

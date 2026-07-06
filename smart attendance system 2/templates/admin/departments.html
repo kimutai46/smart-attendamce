@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+
+{% block sidebar %}
+<ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link" href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link active" href="/admin/departments"><i class="bi bi-building"></i> Departments</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/staff/teaching"><i class="bi bi-people-fill"></i> Teaching Staff</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/staff/non-teaching"><i class="bi bi-tools"></i> Non-Teaching Staff</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/classes"><i class="bi bi-book"></i> Classes & Courses</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/students"><i class="bi bi-mortarboard"></i> Students</a></li>
+    <li class="nav-item"><a class="nav-link" href="/admin/reports"><i class="bi bi-file-earmark-bar-graph"></i> Reports</a></li>
+</ul>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2"><i class="bi bi-building"></i> Departments</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white fw-bold">➕ Add Department</div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Department Name *</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Department Code *</label>
+                        <input type="text" name="code" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">HOD Name</label>
+                        <input type="text" name="hod_name" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">HOD Email</label>
+                        <input type="email" name="hod_email" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">➕ Add Department</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white fw-bold">📋 Department List</div>
+            <div class="card-body">
+                {% if departments %}
+                <table class="table table-hover">
+                    <thead><tr><th>Name</th><th>Code</th><th>HOD</th></tr></thead>
+                    <tbody>
+                        {% for d in departments %}
+                        <tr>
+                            <td>{{ d.name }}</td>
+                            <td><span class="badge bg-primary">{{ d.code }}</span></td>
+                            <td>{{ d.hod_name or 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted">No departments yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Register Institution{% endblock %}
+{% block auth_content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4"><i class="bi bi-building-add"></i> Register Institution</h3>
+                    <form method="POST">
+                        <h5>Institution Details</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3">
+                                <label>Institution Name *</label>
+                                <input type="text" name="institution_name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Institution Code *</label>
+                                <input type="text" name="institution_code" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Email *</label>
+                                <input type="email" name="institution_email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Phone</label>
+                                <input type="text" name="institution_phone" class="form-control">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label>Address</label>
+                                <textarea name="institution_address" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <hr>
+                        <h5>Admin Account</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Username *</label>
+                                <input type="text" name="admin_username" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Password *</label>
+                                <input type="password" name="admin_password" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Full Name *</label>
+                                <input type="text" name="admin_name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Email *</label>
+                                <input type="email" name="admin_email" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Register Institution</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
